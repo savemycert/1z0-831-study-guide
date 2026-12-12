@@ -189,7 +189,7 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
   <br>1: "Use Java object and primitive Streams, including lambda expressions implementing functional interfaces, to create, filter, transform, process, and sort data."
   - 📖 Lesson: [Java Streams, Lambdas and Primitive Streams (1Z0-831)](https://www.savemycert.com/revision/oracle-java-se-developer/java-streams-lambda-expressions-primitive-streams/?utm_source=github&utm_medium=readme&utm_campaign=1z0-831-study-guide)
   - Must know: Nothing runs without a terminal operation; elements then pass through all stages one at a time, and short-circuiting operations stop early.
-  - Must know: A stream is single-use: a second operation on the same stream object throws IllegalStateException at that call, never a compile error.
+  - Must know: A stream is single-use: a second operation such as map, filter or a terminal call on the same stream object throws IllegalStateException at that call, never a compile error.
 - [ ] **Reduction, grouping, partitioning and gatherers on streams**
   <br>2: "Perform decomposition, concatenation, reduction, grouping and partitioning, and gather operations on sequential and parallel streams."
   - 📖 Lesson: [Java Stream Reduction, Grouping, Partitioning and Gatherers (1Z0-831)](https://www.savemycert.com/revision/oracle-java-se-developer/java-stream-reduction-grouping-partitioning-gatherers/?utm_source=github&utm_medium=readme&utm_campaign=1z0-831-study-guide)
@@ -222,7 +222,7 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
 - [ ] **Platform and virtual threads, executors and scoped values**
   <br>1: "Create both platform and virtual threads. Use Runnable and Callable objects, manage the thread lifecycle, use different Executor services and concurrent API to run tasks, and use scoped values to share immutable context."
   - 📖 Lesson: [Java Threads, Virtual Threads, Executors and Scoped Values (1Z0-831)](https://www.savemycert.com/revision/oracle-java-se-developer/java-virtual-threads-executors-callable-scoped-values/?utm_source=github&utm_medium=readme&utm_campaign=1z0-831-study-guide)
-  - Must know: start() runs the task on a new thread; calling run() runs it on the current thread. A Thread can be started only once: a second start() throws IllegalThreadStateException.
+  - Must know: start() runs the task on a new thread; calling run() on a platform thread runs it on the current thread (on a virtual thread it does nothing). A Thread can be started only once: a second start() throws IllegalThreadStateException.
   - Must know: Virtual threads are always daemons, have a fixed priority of 5 and an empty default name, support ThreadLocal, and should be created per task, never pooled; setDaemon(false) throws IllegalArgumentException.
 - [ ] **Thread-safe code with locks and the concurrent API**
   <br>2: "Develop thread-safe code, using locking mechanisms and concurrent API."
@@ -233,7 +233,7 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
   <br>3: "Process Java collections concurrently and utilize parallel streams."
   - 📖 Lesson: [Java Concurrent Collections and Parallel Streams (1Z0-831)](https://www.savemycert.com/revision/oracle-java-se-developer/java-concurrent-collections-parallel-streams/?utm_source=github&utm_medium=readme&utm_campaign=1z0-831-study-guide)
   - Must know: Synchronized is not concurrent: Vector and Collections.synchronizedX make single calls safe, but their iterators still fail fast; java.util.concurrent iterators never throw ConcurrentModificationException.
-  - Must know: Iterate or check-then-act on a synchronized wrapper inside synchronized (wrapper); the wrapper's own forEach is already locked, its stream is not.
+  - Must know: Iterate or check-then-act on a synchronized wrapper inside synchronized (wrapper); in the JDK implementation the wrapper's own forEach is locked, its stream is not.
 
 ### Domain 9: Performing Input and Output Operations Using the Java I/O API
 
